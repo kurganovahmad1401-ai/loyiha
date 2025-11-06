@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="main.css" />
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Qur'on</h1>
+            <p>Tinglang</p>
+        </div>
+        <div class="search-box">
+            <div class="search-controls">
+                <input id="surahInput" type="number">
+                <button id="loadSurah">Suralarni ko'rsatish</button>
+                <button id="showAllSurahs">Barcha suralar</button>
+            </div>
+        </div>
+        <div class="content-area" id="contentArea">
+            <div class="surah-list">
+                <div class="surah-card" onclick="loadSurahFromCard(1)">
+                    <h3>سُورَةُ ٱلْفَاتِحَةِ</h3>
+                    <p>Al-Faatiha</p>
+                    <p>The Opening</p>
+                    <p>7 oyat</p>
+                </div>
+                <div class="surah-card" onclick="loadSurahFromCard(2)">
+                    <h3>سُورَةُ البَقَرَةِ</h3>
+                    <p>Al-Baqara</p>
+                    <p>The Cow</p>
+                    <p>286 oyat</p>
+                </div>
+                <div class="surah-card" onclick="loadSurahFromCard(3)">
+                    <h3>سُورَةُ آلِ عِمۡرَانَ</h3>
+                    <p>Aal-i-Imraan</p>
+                    <p>The Family of Imraan</p>
+                    <p>200 oyat</p>
+                </div>
+                <div class="surah-card" onclick="loadSurahFromCard(4)">
+                    <h3>سُورَةُ النِّسَاءِ</h3>
+                    <p>An-Nisaa</p>
+                    <p>The Women</p>
+                    <p>176 oyat</p>
+                </div>
+                <div class="surah-card" onclick="loadSurahFromCard(5)">
+                    <h3>سُورَةُ المَائـِدَةِ</h3>
+                    <p>Al-Maaida</p>
+                    <p>The Table</p>
+                    <p>120 oyat</p>
+                </div>
+                <div class="surah-card" onclick="loadSurahFromCard(6)">
+                    <h3>سُورَةُ الأَنۡعَامِ</h3>
+                    <p>Al-An'aam</p>
+                    <p>The Cattle</p>
+                    <p>165 oyat</p>
+                </div>
+                <div class="surah-card" onclick="loadSurahFromCard(7)">
+                    <h3>سُورَةُ الأَعۡرَافِ</h3>
+                    <p>Al-A'raaf</p>
+                    <p>The Heights</p>
+                    <p>206 oyat</p>
+                </div>
+                <div class="surah-card" onclick="loadSurahFromCard(8)">
+                    <h3>سُورَةُ الأَنفَالِ</h3>
+                    <p>Al-Anfaal</p>
+                    <p>The Spoils of War</p>
+                    <p>75 oyat</p>
+                </div>
+                <div class="surah-card" onclick="loadSurahFromCard(9)">
+                    <h3>سُورَةُ التَّوۡبَةِ</h3>
+                    <p>At-Tawba</p>
+                    <p>The Repentance</p>
+                    <p>129 oyat</p>
+                </div>
+                <div class="surah-card" onclick="loadSurahFromCard(10)">
+                    <h3>سُورَةُ يُونُسَ</h3>
+                    <p>Yunus</p>
+                    <p>Jonas</p>
+                    <p>109 oyat</p>
+                </div>
+                <div class="surah-card" onclick="loadSurahFromCard(11)">
+                    <h3>سُورَةُ هُودٍ</h3>
+                    <p>Hud</p>
+                    <p>Hud</p>
+                    <p>123 oyat</p>
+                </div>
+                <div class="surah-card" onclick="loadSurahFromCard(12)">
+                    <h3>سُورَةُ يُوسُفَ</h3>
+                    <p>Yusuf</p>
+                    <p>Joseph</p>
+                    <p>111 oyat</p>
+                </div>
+                <div class="surah-card" onclick="loadSurahFromCard(13)">
+                    <h3>سُورَةُ الرَّعۡدِ</h3>
+                    <p>Ar-Ra'd</p>
+                    <p>The Thunder</p>
+                    <p>43 oyat</p>
+                </div>
+                <div class="surah-card" onclick="loadSurahFromCard(14)">
+                    <h3>سُورَةُ إِبۡرَاهِيمَ</h3>
+                    <p>Ibrahim</p>
+                    <p>Abraham</p>
+                    <p>52 oyat</p>
+                </div>
+                <div class="surah-card" onclick="loadSurahFromCard(15)">
+                    <h3>سُورَةُ الحِجۡرِ</h3>
+                    <p>Al-Hijr</p>
+                    <p>The Rock</p>
+                    <p>99 oyat</p>
+                </div>
+                <div class="surah-card" onclick="loadSurahFromCard(16)">
+                    <h3>سُورَةُ النَّحۡلِ</h3>
+                    <p>An-Nahl</p>
+                    <p>The Bee</p>
+                    <p>128 oyat</p>
+                </div>
+                <div class="surah-card" onclick="loadSurahFromCard(17)">
+                    <h3>سُورَةُ الإِسۡرَاءِ</h3>
+                    <p>Al-Israa</p>
+                    <p>The Night Journey</p>
+                    <p>111 oyat</p>
+                </div>
+                <div class="surah-card" onclick="loadSurahFromCard(18)">
+                    <h3>سُورَةُ الكَهۡفِ</h3>
+                    <p>Al-Kahf</p>
+                    <p>The Cave</p>
+                    <p>110 oyat</p>
+                </div>
+                <div class="surah-card" onclick="loadSurahFromCard(19)">
+                    <h3>سُورَةُ مَرۡيَمَ</h3>
+                    <p>Maryam</p>
+                    <p>Mary</p>
+                    <p>98 oyat</p>
+                </div>
+                <div class="surah-card" onclick="loadSurahFromCard(20)">
+                    <h3>سُورَةُ طه</h3>
+                    <p>Taa-Haa</p>
+                    <p>Taa-Haa</p>
+                    <p>135 oyat</p>
+                </div>
+                <div class="surah-card" onclick="loadSurahFromCard(21)">
+                    <h3>سُورَةُ الأَنبِيَاءِ</h3>
+                    <p>Al-Anbiyaa</p>
+                    <p>The Prophets</p>
+                    <p>112 oyat</p>
+                </div>
+                <div class="surah-card" onclick="loadSurahFromCard(22)">
+                    <h3>سُورَةُ الحَجِّ</h3>
+                    <p>Al-Hajj</p>
+                    <p>The Pilgrimage</p>
+                    <p>78 oyat</p>
+                </div>
+                <div class="surah-card" onclick="loadSurahFromCard(23)">
+                    <h3>سُورَةُ المُؤۡمِنُونَ</h3>
+                    <p>Al-Muminoon</p>
+                    <p>The Believers</p>
+                    <p>118 oyat</p>
+                </div>
+                <div class="surah-card" onclick="loadSurahFromCard(24)">
+                    <h3>سُورَةُ النُّورِ</h3>
+                    <p>An-Noor</p>
+                    <p>The Light</p>
+                    <p>64 oyat</p>
+                </div>
+                <div class="surah-card" onclick="loadSurahFromCard(25)">
+                    <h3>سُورَةُ الفُرۡقَانِ</h3>
+                    <p>Al-Furqaan</p>
+                    <p>The Criterion</p>
+                    <p>77 oyat</p>
+                </div>
+                <div class="surah-card" onclick="loadSurahFromCard(26)">
+                    <h3>سُورَةُ الشُّعَرَاءِ</h3>
+                    <p>Ash-Shu'araa</p>
+                    <p>The Poets</p>
+                    <p>227 oyat</p>
+                </div>
+                <div class="surah-card" onclick="loadSurahFromCard(27)">
+                    <h3>سُورَةُ النَّمۡلِ</h3>
+                    <p>An-Naml</p>
+                    <p>The Ant</p>
+                    <p>93 oyat</p>
+                </div>
+                <div class="surah-card" onclick="loadSurahFromCard(28)">
+                    <h3>سُورَةُ القَصَصِ</h3>
+                    <p>Al-Qasas</p>
+                    <p>The Stories</p>
+                    <p>88 oyat</p>
+                </div>
+                <div class="surah-card" onclick="loadSurahFromCard(29)">
+                    <h3>سُورَةُ العَنكَبُوتِ</h3>
+                    <p>Al-Ankaboot</p>
+                    <p>The Spider</p>
+                    <p>69 oyat</p>
+                </div>
+                <div class="surah-card" onclick="loadSurahFromCard(30)">
+                    <h3>سُورَةُ الرُّومِ</h3>
+                    <p>Ar-Room</p>
+                    <p>The Romans</p>
+                    <p>60 oyat</p>
+                </div>
+                <div class="surah-card" onclick="loadSurahFromCard(31)">
+                    <h3>سُورَةُ لُقۡمَانَ</h3>
+                    <p>Luqman</p>
+                    <p>Luqman</p>
+                    <p>34 oyat</p>
+                </div>
+                <div class="surah-card" onclick="loadSurahFromCard(32)">
+                    <h3>سُورَةُ السَّجۡدَةِ</h3>
+                    <p>As-Sajda</p>
+                    <p>The Prostration</p>
+                    <p>30 oyat</p>
+                </div>
+                <div class="surah-card" onclick="loadSurahFromCard(33)">
+                    <h3>سُورَةُ الأَحۡزَابِ</h3>
+                    <p>Al-Ahzaab</p>
+                    <p>The Clans</p>
+                    <p>73 oyat</p>
+                </div>
+                <div class="surah-card" onclick="loadSurahFromCard(34)">
+                    <h3>سُورَةُ سَبَإٍ</h3>
+                    <p>Saba</p>
+                    <p>Sheba</p>
+                    <p>54 oyat</p>
+                </div>
+                <div class="surah-card" onclick="loadSurahFromCard(35)">
+                    <h3>سُورَةُ فَاطِرٍ</h3>
+                    <p>Faatir</p>
+                    <p>The Originator</p>
+                    <p>45 oyat</p>
+                </div>
+                <div class="surah-card" onclick="loadSurahFromCard(36)">
+                    <h3>سُورَةُ يسٓ</h3>
+                    <p>Yaseen</p>
+                    <p>Yaseen</p>
+                    <p>83 oyat</p>
+                </div>
+                <div class="surah-card" onclick="loadSurahFromCard(37)">
+                    <h3>سُورَةُ الصَّافَّاتِ</h3>
+                    <p>As-Saaffaat</p>
+                    <p>Those drawn up in Ranks</p>
+                    <p>182 oyat</p>
+                </div>
+                <div class="surah-card" onclick="loadSurahFromCard(38)">
+                    <h3>سُورَةُ صٓ</h3>
+                    <p>Saad</p>
+                    <p>The letter Saad</p>
+                    <p>88 oyat</p>
+                </div>
+                <div class="surah-card" onclick="loadSurahFromCard(39)">
+                    <h3>سُورَةُ الزُّمَرِ</h3>
+                    <p>Az-Zumar</p>
+                    <p>The Groups</p>
+                    <p>75 oyat</p>
+                </div>
+                <div class="surah-card" onclick="loadSurahFromCard(40)">
+                    <h3>سُورَةُ غَافِرٍ</h3>
+                    <p>Ghafir</p>
+                    <p>The Forgiver</p>
+                    <p>85 oyat</p>
+                </div>
+                <div class="surah-card" onclick="loadSurahFromCard(41)">
+                    <h3>سُورَةُ فُصِّلَتۡ</h3>
+                    <p>Fussilat</p>
+                    <p>Explained in detail</p>
+                    <p>54 oyat</p>
+                </div>
+                <div class="surah-card" onclick="loadSurahFromCard(42)">
+                    <h3>سُورَةُ الشُّورَىٰ</h3>
+                    <p>Ash-Shura</p>
+                    <p>Consultation</p>
+                    <p>53 oyat</p>
+                </div>
+                <div class="surah-card" onclick="loadSurahFromCard(43)">
+                    <h3>سُورَةُ الزُّخۡرُفِ</h3>
+                    <p>Az-Zukhruf</p>
+                    <p>Ornaments of gold</p>
+                    <p>89 oyat</p>
+                </div>
+                <div class="surah-card" onclick="loadSurahFromCard(44)">
+                    <h3>سُورَةُ الدُّخَانِ</h3>
+                    <p>Ad-Dukhaan</p>
+                    <p>The Smoke</p>
+                    <p>59 oyat</p>
+                </div>
+                <div class="surah-card" onclick="loadSurahFromCard(45)">
+                    <h3>سُورَةُ الجَاثِيَةِ</h3>
+                    <p>Al-Jaathiya</p>
+                    <p>Crouching</p>
+                    <p>37 oyat</p>
+                </div>
+                <div class="surah-card" onclick="loadSurahFromCard(46)">
+                    <h3>سُورَةُ الأَحۡقَافِ</h3>
+                    <p>Al-Ahqaf</p>
+                    <p>The Dunes</p>
+                    <p>35 oyat</p>
+                </div>
+                <div class="surah-card" onclick="loadSurahFromCard(47)">
+                    <h3>سُورَةُ مُحَمَّدٍ</h3>
+                    <p>Muhammad</p>
+                    <p>Muhammad</p>
+                    <p>38 oyat</p>
+                </div>
+                <div class="surah-card" onclick="loadSurahFromCard(48)">
+                    <h3>سُورَةُ الفَتۡحِ</h3>
+                    <p>Al-Fath</p>
+                    <p>The Victory</p>
+                    <p>29 oyat</p>
+                </div>
+                <div class="surah-card" onclick="loadSurahFromCard(49)">
+                    <h3>سُورَةُ الحُجُرَاتِ</h3>
+                    <p>Al-Hujuraat</p>
+                    <p>The Inner Apartments</p>
+                    <p>18 oyat</p>
+                </div>
+                <div class="surah-card" onclick="loadSurahFromCard(50)">
+                    <h3>سُورَةُ قٓ</h3>
+                    <p>Qaaf</p>
+                    <p>The letter Qaaf</p>
+                    <p>45 oyat</p>
+                </div>
+                <div class="surah-card" onclick="loadSurahFromCard(51)">
+                    <h3>سُورَةُ الذَّارِيَاتِ</h3>
+                    <p>Adh-Dhaariyat</p>
+                    <p>The Winnowing Winds</p>
+                    <p>60 oyat</p>
+                </div>
+                <div class="surah-card" onclick="loadSurahFromCard(52)">
+                    <h3>سُورَةُ الطُّورِ</h3>
+                    <p>At-Tur</p>
+                    <p>The Mount</p>
+                    <p>49 oyat</p>
+                </div>
+                <div class="surah-card" onclick="loadSurahFromCard(53)">
+                    <h3>سُورَةُ النَّجۡمِ</h3>
+                    <p>An-Najm</p>
+                    <p>The Star</p>
+                    <p>62 oyat</p>
+                </div>
+                <div class="surah-card" onclick="loadSurahFromCard(54)">
+                    <h3>سُورَةُ القَمَرِ</h3>
+                    <p>Al-Qamar</p>
+                    <p>The Moon</p>
+                    <p>55 oyat</p>
+                </div>
+                <div class="surah-card" onclick="loadSurahFromCard(55)">
+                    <h3>سُورَةُ الرَّحۡمَٰن</h3>
+                    <p>Ar-Rahmaan</p>
+                    <p>The Beneficent</p>
+                    <p>78 oyat</p>
+                </div>
+                <div class="surah-card" onclick="loadSurahFromCard(56)">
+                    <h3>سُورَةُ الوَاقِعَةِ</h3>
+                    <p>Al-Waaqia</p>
+                    <p>The Inevitable</p>
+                    <p>96 oyat</p>
+                </div>
+                <div class="surah-card" onclick="loadSurahFromCard(57)">
+                    <h3>سُورَةُ الحَدِيدِ</h3>
+                    <p>Al-Hadid</p>
+                    <p>The Iron</p>
+                    <p>29 oyat</p>
+                </div>
+                <div class="surah-card" onclick="loadSurahFromCard(58)">
+                    <h3>سُورَةُ المُجَادلَةِ</h3>
+                    <p>Al-Mujaadila</p>
+                    <p>The Pleading Woman</p>
+                    <p>22 oyat</p>
+                </div>
+                <div class="surah-card" onclick="loadSurahFromCard(59)">
+                    <h3>سُورَةُ الحَشۡرِ</h3>
+                    <p>Al-Hashr</p>
+                    <p>The Exile</p>
+                    <p>24 oyat</p>
+                </div>
+                <div class="surah-card" onclick="loadSurahFromCard(60)">
+                    <h3>سُورَةُ المُمۡتَحنَةِ</h3>
+                    <p>Al-Mumtahana</p>
+                    <p>She that is to be examined</p>
+                    <p>13 oyat</p>
+                </div>
+
+                <div class="surah-card" onclick="loadSurahFromCard(61)">
+                    <h3>سُورَةُ الصَّفِّ</h3>
+                    <p>As-Saff</p>
+                    <p>The Ranks</p>
+                    <p>14 oyat</p>
+                </div>
+
+                <div class="surah-card" onclick="loadSurahFromCard(62)">
+                    <h3>سُورَةُ الجُمُعَةِ</h3>
+                    <p>Al-Jumu'a</p>
+                    <p>Friday</p>
+                    <p>11 oyat</p>
+                </div>
+                <div class="surah-card" onclick="loadSurahFromCard(63)">
+                    <h3>سُورَةُ المُنَافِقُونَ</h3>
+                    <p>Al-Munaafiqoon</p>
+                    <p>The Hypocrites</p>
+                    <p>11 oyat</p>
+                </div>
+                <div class="surah-card" onclick="loadSurahFromCard(64)">
+                    <h3>سُورَةُ التَّغَابُنِ</h3>
+                    <p>At-Taghaabun</p>
+                    <p>Mutual Disillusion</p>
+                    <p>18 oyat</p>
+                </div>
+                <div class="surah-card" onclick="loadSurahFromCard(65)">
+                    <h3>سُورَةُ الطَّلَاقِ</h3>
+                    <p>At-Talaaq</p>
+                    <p>Divorce</p>
+                    <p>12 oyat</p>
+                </div>
+                <div class="surah-card" onclick="loadSurahFromCard(66)">
+                    <h3>سُورَةُ التَّحۡرِيمِ</h3>
+                    <p>At-Tahrim</p>
+                    <p>The Prohibition</p>
+                    <p>12 oyat</p>
+                </div>
+                <div class="surah-card" onclick="loadSurahFromCard(67)">
+                    <h3>سُورَةُ المُلۡكِ</h3>
+                    <p>Al-Mulk</p>
+                    <p>The Sovereignty</p>
+                    <p>30 oyat</p>
+                </div>
+                <div class="surah-card" onclick="loadSurahFromCard(68)">
+                    <h3>سُورَةُ القَلَمِ</h3>
+                    <p>Al-Qalam</p>
+                    <p>The Pen</p>
+                    <p>52 oyat</p>
+                </div>
+                <div class="surah-card" onclick="loadSurahFromCard(69)">
+                    <h3>سُورَةُ الحَاقَّةِ</h3>
+                    <p>Al-Haaqqa</p>
+                    <p>The Reality</p>
+                    <p>52 oyat</p>
+                </div>
+                <div class="surah-card" onclick="loadSurahFromCard(70)">
+                    <h3>سُورَةُ المَعَارِجِ</h3>
+                    <p>Al-Ma'aarij</p>
+                    <p>The Ascending Stairways</p>
+                    <p>44 oyat</p>
+                </div>
+                <div class="surah-card" onclick="loadSurahFromCard(71)">
+                    <h3>سُورَةُ نُوحٍ</h3>
+                    <p>Nooh</p>
+                    <p>Noah</p>
+                    <p>28 oyat</p>
+                </div>
+                <div class="surah-card" onclick="loadSurahFromCard(72)">
+                    <h3>سُورَةُ الجِنِّ</h3>
+                    <p>Al-Jinn</p>
+                    <p>The Jinn</p>
+                    <p>28 oyat</p>
+                </div>
+                <div class="surah-card" onclick="loadSurahFromCard(74)">
+                    <h3>سُورَةُ المُدَّثِّرِ</h3>
+                    <p>Al-Muddaththir</p>
+                    <p>The Cloaked One</p>
+                    <p>56 oyat</p>
+                </div>
+                <div class="surah-card" onclick="loadSurahFromCard(73)">
+                    <h3>سُورَةُ المُزَّمِّلِ</h3>
+                    <p>Al-Muzzammil</p>
+                    <p>The Enshrouded One</p>
+                    <p>20 oyat</p>
+                </div>
+                <div class="surah-card" onclick="loadSurahFromCard(75)">
+                    <h3>سُورَةُ القِيَامَةِ</h3>
+                    <p>Al-Qiyaama</p>
+                    <p>The Resurrection</p>
+                    <p>40 oyat</p>
+                </div>
+                <div class="surah-card" onclick="loadSurahFromCard(76)">
+                    <h3>سُورَةُ الإِنسَانِ</h3>
+                    <p>Al-Insaan</p>
+                    <p>Man</p>
+                    <p>31 oyat</p>
+                </div>
+                <div class="surah-card" onclick="loadSurahFromCard(77)">
+                    <h3>سُورَةُ المُرۡسَلَاتِ</h3>
+                    <p>Al-Mursalaat</p>
+                    <p>The Emissaries</p>
+                    <p>50 oyat</p>
+                </div>
+                <div class="surah-card" onclick="loadSurahFromCard(78)">
+                    <h3>سُورَةُ النَّبَإِ</h3>
+                    <p>An-Naba</p>
+                    <p>The Announcement</p>
+                    <p>40 oyat</p>
+                </div>
+                <div class="surah-card" onclick="loadSurahFromCard(79)">
+                    <h3>سُورَةُ النَّازِعَاتِ</h3>
+                    <p>An-Naazi'aat</p>
+                    <p>Those who drag forth</p>
+                    <p>46 oyat</p>
+                </div>
+                <div class="surah-card" onclick="loadSurahFromCard(80)">
+                    <h3>سُورَةُ عَبَسَ</h3>
+                    <p>Abasa</p>
+                    <p>He frowned</p>
+                    <p>42 oyat</p>
+                </div>
+                <div class="surah-card" onclick="loadSurahFromCard(81)">
+                    <h3>سُورَةُ التَّكۡوِيرِ</h3>
+                    <p>At-Takwir</p>
+                    <p>The Overthrowing</p>
+                    <p>29 oyat</p>
+                </div>
+                <div class="surah-card" onclick="loadSurahFromCard(82)">
+                    <h3>سُورَةُ الانفِطَارِ</h3>
+                    <p>Al-Infitaar</p>
+                    <p>The Cleaving</p>
+                    <p>19 oyat</p>
+                </div>
+                <div class="surah-card" onclick="loadSurahFromCard(83)">
+                    <h3>سُورَةُ المُطَفِّفِينَ</h3>
+                    <p>Al-Mutaffifin</p>
+                    <p>Defrauding</p>
+                    <p>36 oyat</p>
+                </div>
+                <div class="surah-card" onclick="loadSurahFromCard(84)">
+                    <h3>سُورَةُ الانشِقَاقِ</h3>
+                    <p>Al-Inshiqaaq</p>
+                    <p>The Splitting Open</p>
+                    <p>25 oyat</p>
+                </div>
+                <div class="surah-card" onclick="loadSurahFromCard(85)">
+                    <h3>سُورَةُ البُرُوجِ</h3>
+                    <p>Al-Burooj</p>
+                    <p>The Constellations</p>
+                    <p>22 oyat</p>
+                </div>
+                <div class="surah-card" onclick="loadSurahFromCard(86)">
+                    <h3>سُورَةُ الطَّارِقِ</h3>
+                    <p>At-Taariq</p>
+                    <p>The Morning Star</p>
+                    <p>17 oyat</p>
+                </div>
+                <div class="surah-card" onclick="loadSurahFromCard(87)">
+                    <h3>سُورَةُ الأَعۡلَىٰ</h3>
+                    <p>Al-A'laa</p>
+                    <p>The Most High</p>
+                    <p>19 oyat</p>
+                </div>
+                <div class="surah-card" onclick="loadSurahFromCard(88)">
+                    <h3>سُورَةُ الغَاشِيَةِ</h3>
+                    <p>Al-Ghaashiya</p>
+                    <p>The Overwhelming</p>
+                    <p>26 oyat</p>
+                </div>
+                <div class="surah-card" onclick="loadSurahFromCard(89)">
+                    <h3>سُورَةُ الفَجۡرِ</h3>
+                    <p>Al-Fajr</p>
+                    <p>The Dawn</p>
+                    <p>30 oyat</p>
+                </div>
+                <div class="surah-card" onclick="loadSurahFromCard(90)">
+                    <h3>سُورَةُ البَلَدِ</h3>
+                    <p>Al-Balad</p>
+                    <p>The City</p>
+                    <p>20 oyat</p>
+                </div>
+                <div class="surah-card" onclick="loadSurahFromCard(91)">
+                    <h3>سُورَةُ الشَّمۡسِ</h3>
+                    <p>Ash-Shams</p>
+                    <p>The Sun</p>
+                    <p>15 oyat</p>
+                </div>
+                <div class="surah-card" onclick="loadSurahFromCard(92)">
+                    <h3>سُورَةُ اللَّيۡلِ</h3>
+                    <p>Al-Lail</p>
+                    <p>The Night</p>
+                    <p>21 oyat</p>
+                </div>
+                <div class="surah-card" onclick="loadSurahFromCard(93)">
+                    <h3>سُورَةُ الضُّحَىٰ</h3>
+                    <p>Ad-Dhuhaa</p>
+                    <p>The Morning Hours</p>
+                    <p>11 oyat</p>
+                </div>
+                <div class="surah-card" onclick="loadSurahFromCard(94)">
+                    <h3>سُورَةُ الشَّرۡحِ</h3>
+                    <p>Ash-Sharh</p>
+                    <p>The Consolation</p>
+                    <p>8 oyat</p>
+                </div>
+                <div class="surah-card" onclick="loadSurahFromCard(95)">
+                    <h3>سُورَةُ التِّينِ</h3>
+                    <p>At-Tin</p>
+                    <p>The Fig</p>
+                    <p>8 oyat</p>
+                </div>
+                <div class="surah-card" onclick="loadSurahFromCard(97)">
+                    <h3>سُورَةُ القَدۡرِ</h3>
+                    <p>Al-Qadr</p>
+                    <p>The Power, Fate</p>
+                    <p>5 oyat</p>
+                </div>
+                <div class="surah-card" onclick="loadSurahFromCard(98)">
+                    <h3>سُورَةُ البَيِّنَةِ</h3>
+                    <p>Al-Bayyina</p>
+                    <p>The Evidence</p>
+                    <p>8 oyat</p>
+                </div>
+                <div class="surah-card" onclick="loadSurahFromCard(99)">
+                    <h3>سُورَةُ الزَّلۡزَلَةِ</h3>
+                    <p>Az-Zalzala</p>
+                    <p>The Earthquake</p>
+                    <p>8 oyat</p>
+                </div>
+                <div class="surah-card" onclick="loadSurahFromCard(100)">
+                    <h3>سُورَةُ العَادِيَاتِ</h3>
+                    <p>Al-Aadiyaat</p>
+                    <p>The Chargers</p>
+                    <p>11 oyat</p>
+                </div>
+                <div class="surah-card" onclick="loadSurahFromCard(101)">
+                    <h3>سُورَةُ القَارِعَةِ</h3>
+                    <p>Al-Qaari'a</p>
+                    <p>The Calamity</p>
+                    <p>11 oyat</p>
+                </div>
+                <div class="surah-card" onclick="loadSurahFromCard(102)">
+                    <h3>سُورَةُ التَّكَاثُرِ</h3>
+                    <p>At-Takaathur</p>
+                    <p>Competition</p>
+                    <p>8 oyat</p>
+                </div>
+                <div class="surah-card" onclick="loadSurahFromCard(103)">
+                    <h3>سُورَةُ العَصۡرِ</h3>
+                    <p>Al-Asr</p>
+                    <p>The Declining Day, Epoch</p>
+                    <p>3 oyat</p>
+                </div>
+                <div class="surah-card" onclick="loadSurahFromCard(104)">
+                    <h3>سُورَةُ الهُمَزَةِ</h3>
+                    <p>Al-Humaza</p>
+                    <p>The Traducer</p>
+                    <p>9 oyat</p>
+                </div>
+                <div class="surah-card" onclick="loadSurahFromCard(105)">
+                    <h3>سُورَةُ الفِيلِ</h3>
+                    <p>Al-Fil</p>
+                    <p>The Elephant</p>
+                    <p>5 oyat</p>
+                </div>
+                <div class="surah-card" onclick="loadSurahFromCard(106)">
+                    <h3>سُورَةُ قُرَيۡشٍ</h3>
+                    <p>Quraish</p>
+                    <p>Quraysh</p>
+                    <p>4 oyat</p>
+                </div>
+                <div class="surah-card" onclick="loadSurahFromCard(107)">
+                    <h3>سُورَةُ المَاعُونِ</h3>
+                    <p>Al-Maa'un</p>
+                    <p>Almsgiving</p>
+                    <p>7 oyat</p>
+                </div>
+                <div class="surah-card" onclick="loadSurahFromCard(108)">
+                    <h3>سُورَةُ الكَوۡثَرِ</h3>
+                    <p>Al-Kawthar</p>
+                    <p>Abundance</p>
+                    <p>3 oyat</p>
+                </div>
+                <div class="surah-card" onclick="loadSurahFromCard(109)">
+                    <h3>سُورَةُ الكَافِرُونَ</h3>
+                    <p>Al-Kaafiroon</p>
+                    <p>The Disbelievers</p>
+                    <p>6 oyat</p>
+                </div>
+                <div class="surah-card" onclick="loadSurahFromCard(110)">
+                    <h3>سُورَةُ النَّصۡرِ</h3>
+                    <p>An-Nasr</p>
+                    <p>Divine Support</p>
+                    <p>3 oyat</p>
+                </div>
+                <div class="surah-card" onclick="loadSurahFromCard(111)">
+                    <h3>سُورَةُ المَسَدِ</h3>
+                    <p>Al-Masad</p>
+                    <p>The Palm Fibre</p>
+                    <p>5 oyat</p>
+                </div>
+                <div class="surah-card" onclick="loadSurahFromCard(112)">
+                    <h3>سُورَةُ الإِخۡلَاصِ</h3>
+                    <p>Al-Ikhlaas</p>
+                    <p>Sincerity</p>
+                    <p>4 oyat</p>
+                </div>
+                <div class="surah-card" onclick="loadSurahFromCard(113)">
+                    <h3>سُورَةُ الفَلَقِ</h3>
+                    <p>Al-Falaq</p>
+                    <p>The Dawn</p>
+                    <p>5 oyat</p>
+                </div>
+                <div class="surah-card" onclick="loadSurahFromCard(114)">
+                    <h3>سُورَةُ النَّاسِ</h3>
+                    <p>An-Naas</p>
+                    <p>Mankind</p>
+                    <p>6 oyat</p>
+                </div>
+            </div>
+        </div>
+        <script src="./app.js"></script>
+</body>
+</html>
